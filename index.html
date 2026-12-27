@@ -190,6 +190,67 @@
       color: var(--text, #071633);
     }
     .ai-edits-heading span { color: var(--blue, #1769ff); }
+    .ai-edits-heading { scroll-margin-top: 108px; }
+    .linked-reel { container-type: inline-size; }
+    .linked-reel .reel-cover { padding: 12px; }
+    .linked-reel .reel-cover span {
+      min-height: 38px;
+      padding: 7px 11px;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .ig-reel-link {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-end;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      margin-top: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 30px;
+      background: linear-gradient(115deg, #a82069, #b31367 40%, #6832bb);
+      box-shadow: 0 2px 8px rgba(37,12,69,.16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .ig-reel-link:hover { background: #732694; }
+    .ig-reel-link:focus-visible { outline: 3px solid #2678ff; outline-offset: 2px; }
+    /* Keep Instagram beside Play on the cover, clear of native playback controls. */
+    .linked-reel:has(.reel-cover:not([hidden])) .ig-reel-link {
+      position: absolute;
+      right: 12px;
+      bottom: calc(100% + 12px);
+      margin: 0;
+      z-index: 3;
+    }
+    @container (max-width: 247px) {
+      .linked-reel .reel-cover { padding: 9px; }
+      .linked-reel .reel-cover span, .ig-reel-link {
+        font-size: 12px;
+        gap: 5px;
+        padding-inline: 8px;
+      }
+      .linked-reel:has(.reel-cover:not([hidden])) .ig-reel-link {
+        right: 9px;
+        bottom: calc(100% + 9px);
+      }
+    }
+    @container (max-width: 214px) {
+      .linked-reel .reel-cover span, .ig-reel-link {
+        font-size: 11px;
+        padding-inline: 6px;
+      }
+    }
+    @container (max-width: 199px) {
+      .linked-reel:has(.reel-cover:not([hidden])) .ig-reel-link {
+        bottom: calc(100% + 54px);
+      }
+    }
     /* Keep project cards usable even if the external animation script is late. */
     #work .proj-card[hidden] { display: none; }
     #work .proj-card { opacity: 1; transform: none; }
@@ -874,32 +935,7 @@
   <div class="proj-row-4" role="group" aria-labelledby="ai-edits">
 
     <!-- PROJECT 5 -->
-    <div class="proj-card reveal" data-delay="0">
-
-      <div class="video-wrap video-wrap--vertical">
-
-        <video controls playsinline preload="none"
-               src="reel15.mp4"
-               data-cover="reel15" data-length="1:22"
-               aria-label="GoPro vs iPhone">
-          <a href="reel15.mp4">Open video</a>
-        </video>
-
-      </div>
-
-      <div class="proj-card-info">
-        <span class="proj-tag">AI Video Generation</span>
-
-        <h4>GoPro vs iPhone</h4>
-
-        <p>A side-by-side comparison of GoPro and iPhone video, made with AI tools.</p>
-      </div>
-
-    </div>
-
-
-    <!-- PROJECT 6 -->
-    <div class="proj-card reveal" data-delay="50">
+    <div class="proj-card reveal linked-reel" data-delay="0">
 
       <div class="video-wrap video-wrap--vertical">
 
@@ -918,6 +954,57 @@
         <h4>India’s Top Phone Brand</h4>
 
         <p>Animated clues and AI visuals reveal India’s top smartphone brand.</p>
+
+        <a class="ig-reel-link"
+           href="https://www.instagram.com/reel/DhErzsDSg3j/?utm_source=ig_web_copy_link&amp;gwpx=NTc4MTIwNjQ2YQ=="
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Reel Link for India’s Top Phone Brand on Instagram (opens in a new tab)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.5" cy="6.7" r="1.25" fill="currentColor" stroke="none"/>
+          </svg>
+          Reel Link
+        </a>
+      </div>
+
+    </div>
+
+
+    <!-- PROJECT 6 -->
+    <div class="proj-card reveal linked-reel" data-delay="50">
+
+      <div class="video-wrap video-wrap--vertical">
+
+        <video controls playsinline preload="none"
+               src="reel15.mp4"
+               data-cover="reel15" data-length="1:22"
+               aria-label="GoPro vs iPhone">
+          <a href="reel15.mp4">Open video</a>
+        </video>
+
+      </div>
+
+      <div class="proj-card-info">
+        <span class="proj-tag">AI Video Generation</span>
+
+        <h4>GoPro vs iPhone</h4>
+
+        <p>A side-by-side comparison of GoPro and iPhone video, made with AI tools.</p>
+
+        <a class="ig-reel-link"
+           href="https://www.instagram.com/reel/DhCG8ZjyR9U/?utm_source=ig_web_copy_link&amp;gwpx=NTc4MTIwNjQ2YQ=="
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Reel Link for GoPro vs iPhone on Instagram (opens in a new tab)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.5" cy="6.7" r="1.25" fill="currentColor" stroke="none"/>
+          </svg>
+          Reel Link
+        </a>
       </div>
 
     </div>
